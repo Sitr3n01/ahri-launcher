@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahri Link</title>
+    
     <meta name="theme-color" content="#d8b4d8">
     
-    <link rel="apple-touch-icon" href="https://img.icons8.com/color/96/fox.png">
-    <link rel="icon" type="image/png" href="https://img.icons8.com/color/96/fox.png">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="shortcut icon" href="assets/icon.png">
+
+    <link rel="apple-touch-icon" href="assets/icon.png">
+
+    <link rel="manifest" href="manifest.json">
 
     <style>
         body {
@@ -76,7 +81,7 @@
 
     <script>
         // --- CONFIGURAÇÃO ---
-        // COLE SUA URL RAW AQUI EMBAIXO (sem o hash aleatório!)
+        // URL DO GIST (Raw)
         const GIST_URL = "https://gist.githubusercontent.com/Sitr3n01/5ec89e22368b33d10d8c5c139284d79c/raw/ahri_url.json"; 
         // --------------------
 
@@ -84,7 +89,7 @@
             const contentDiv = document.getElementById('content');
             
             try {
-                // O timestamp evita que o celular guarde o link velho em cache
+                // O timestamp evita cache agressivo do celular
                 const response = await fetch(GIST_URL + "?t=" + new Date().getTime());
                 
                 if (!response.ok) throw new Error("Gist inacessível");
@@ -96,7 +101,6 @@
                         <h1 style="color: #a6e3a1">Conectado!</h1>
                         <p>Redirecionando...</p>
                     `;
-                    // Pequeno delay para você ver que funcionou
                     setTimeout(() => {
                         window.location.href = data.url;
                     }, 500);
@@ -115,7 +119,6 @@
             }
         }
 
-        // Inicia a conexão assim que abre
         connect();
     </script>
 </body>
